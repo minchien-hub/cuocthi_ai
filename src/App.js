@@ -13,7 +13,7 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import VirtualTryOnPage from './pages/VirtualTryOnPage';
 import ScrollToTop from './components/ScrollToTop';
-// import AiStylistChatbot from './components/AiStylistChatbot';
+import AiStylistChatbot from './components/AiStylistChatbot';
 import './App.css';
 
 function App() {
@@ -36,8 +36,8 @@ function App() {
           </Routes>
         </main>
         <Footer />
-        {/* Chatbot LM Studio cũ đã tạm tắt để chuyển sang Dify AI */}
-        {/* <AiStylistChatbot /> */}
+        {/* Aureus AI Stylist Chatbot (Dify Cloud AI) */}
+        <AiStylistChatbot />
       </div>
     </CartProvider>
   );
