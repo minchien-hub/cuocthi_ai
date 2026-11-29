@@ -83,7 +83,7 @@ export default function AiStylistChatbot() {
     }
   };
 
-  // Tính vị trí mở cửa sổ chat sao cho vừa khít với card Dify
+  // Tính vị trí mở cửa sổ chat
   const getWindowStyle = () => {
     if (!hasDragged) {
       return {};
@@ -91,7 +91,7 @@ export default function AiStylistChatbot() {
 
     const BUBBLE_SIZE = 58;
     const windowWidth = Math.min(420, window.innerWidth - 24);
-    const windowHeight = Math.min(614, window.innerHeight - 30);
+    const windowHeight = Math.min(620, window.innerHeight - 30);
 
     let left = position.x + BUBBLE_SIZE - windowWidth;
     if (left < 12) left = 12;
