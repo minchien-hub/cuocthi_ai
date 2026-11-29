@@ -100,7 +100,7 @@
   }
 }
 
-/* Floating Close Button (nằm trực tiếp trên góc phải thanh Dify) */
+/* Floating Close Button */
 .ai-stylist-floating-close {
   position: absolute;
   top: 10px;
@@ -130,7 +130,7 @@
   box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
 }
 
-/* Dify Chatbot Iframe Wrapper */
+/* Dify Chatbot Iframe Wrapper (Che đi dòng Powered by Dify ở đáy) */
 .ai-stylist-iframe-wrapper {
   position: relative;
   flex: 1;
@@ -142,7 +142,7 @@
 
 .ai-stylist-iframe {
   width: 100%;
-  height: 100%;
+  height: calc(100% + 42px);
   border: none;
   display: block;
 }
@@ -189,6 +189,10 @@
     top: 0 !important;
     border-radius: 0 !important;
     border: none !important;
+  }
+
+  .ai-stylist-iframe {
+    height: calc(100% + 42px);
   }
 
   .ai-stylist-floating-close {
