@@ -139,8 +139,9 @@ export default function AiStylistChatbot() {
     setMessages((prev) => [...prev, { sender: 'ai', text: '...', id: 'loading' }]);
 
     try {
-      // Gọi trực tiếp vào Local Server của LM Studio ở cổng 1235
-      const response = await fetch("http://localhost:1235/v1/chat/completions", {
+      // Gọi vào Local Server của LM Studio (mặc định localhost:1235 hoặc qua biến môi trường / IP máy chạy LM Studio)
+      const apiUrl = process.env.REACT_APP_LM_STUDIO_URL || "http://localhost:1235/v1/chat/completions";
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
