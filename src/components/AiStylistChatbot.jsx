@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { FaRobot, FaTimes, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaRobot, FaTimes } from 'react-icons/fa';
 import './AiStylistChatbot.css';
 
 export default function AiStylistChatbot() {
@@ -91,7 +91,7 @@ export default function AiStylistChatbot() {
 
     const BUBBLE_SIZE = 58;
     const windowWidth = Math.min(420, window.innerWidth - 24);
-    const windowHeight = Math.min(620, window.innerHeight - 30);
+    const windowHeight = Math.min(640, window.innerHeight - 30);
 
     let left = position.x + BUBBLE_SIZE - windowWidth;
     if (left < 12) left = 12;
@@ -136,42 +136,16 @@ export default function AiStylistChatbot() {
         </button>
       ) : (
         <div className="ai-stylist-window" style={getWindowStyle()}>
-          {/* Header */}
-          <div className="ai-stylist-header">
-            <div className="ai-stylist-header__info">
-              <div className="ai-stylist-avatar">
-                <FaRobot />
-              </div>
-              <div className="ai-stylist-header__text">
-                <h4>Aureus AI Stylist</h4>
-                <div className="ai-stylist-header__status">
-                  <span className="ai-stylist-status-dot" />
-                  <span>Trợ lý thời trang Aureus (Dify AI)</span>
-                </div>
-              </div>
-            </div>
-            <div className="ai-stylist-header__actions">
-              <a
-                href="https://udify.app/chatbot/BfI4YMH8o7ZyVfCt"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ai-stylist-header-btn"
-                title="Mở toàn màn hình trong tab mới"
-                aria-label="Mở toàn màn hình"
-              >
-                <FaExternalLinkAlt />
-              </a>
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                className="ai-stylist-close-btn"
-                aria-label="Đóng chat"
-                title="Đóng chat"
-              >
-                <FaTimes />
-              </button>
-            </div>
-          </div>
+          {/* Nút đóng nổi tinh tế ở góc phải trên thanh tiêu đề của Dify */}
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            className="ai-stylist-floating-close"
+            aria-label="Đóng chat"
+            title="Đóng chat"
+          >
+            <FaTimes />
+          </button>
 
           {/* Dify Chatbot Iframe Container */}
           <div className="ai-stylist-iframe-wrapper">
