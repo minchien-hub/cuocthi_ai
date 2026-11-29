@@ -139,9 +139,15 @@ export default function AiStylistChatbot() {
     setMessages((prev) => [...prev, { sender: 'ai', text: '...', id: 'loading' }]);
 
     try {
-      // Gọi vào Local Server của LM Studio (mặc định localhost:1235 hoặc qua biến môi trường / IP máy chạy LM Studio)
-      const apiUrl = process.env.REACT_APP_LM_STUDIO_URL || "http://localhost:1235/v1/chat/completions";
-      const response = await fetch(apiUrl, {
+      // Danh sách các URL LM Studio ưu tiên (biến môi trường, Laptop Hotspot IP 192.168.137.48, localhost)
+      const candidateUrls = Array.from(new Set([
+        process.env.REACT_APP_LM_STUDIO_URL,
+        "http://192.168.137.48:1235/v1/chat/completions",
+        "http://localhost:1235/v1/chat/completions",
+        "http://localhost:1234/v1/chat/completions"
+      ].filter(Boolean)));
+
+      const postChat = (targetUrl) => fetch(targetUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -162,6 +168,24 @@ export default function AiStylistChatbot() {
           stream: false
         })
       });
+
+      let response = null;
+      let lastError = null;
+      for (const targetUrl of candidateUrls) {
+        try {
+          const res = await postChat(targetUrl);
+          if (res.ok) {
+            response = res;
+            break;
+          }
+        } catch (err) {
+          lastError = err;
+        }
+      }
+
+      if (!response) {
+        throw lastError || new Error("Không thể kết nối tới LM Studio");
+      }
 
       const data = await response.json();
       const aiReply = data.choices?.[0]?.message?.content;
