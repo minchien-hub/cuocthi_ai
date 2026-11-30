@@ -1,16 +1,15 @@
-# 🌟 Aureus Fashion - AI Fashion Virtual Try-On & Smart Size Recommendation (Fit-Size AI)
+# 🌟 Aureus Fashion - AI Fashion Virtual Try-On & Smart AI Stylist
 
 <div align="center">
 
 ![React](https://img.shields.io/badge/React-19.0.0-61dafb?style=for-the-badge&logo=react&logoColor=black)
-![MediaPipe](https://img.shields.io/badge/Google_MediaPipe-Edge_AI-ff6f00?style=for-the-badge&logo=google&logoColor=white)
 ![Hugging Face](https://img.shields.io/badge/Hugging_Face-Spaces_&_VTON-ffd21e?style=for-the-badge&logo=huggingface&logoColor=black)
 ![Dify AI](https://img.shields.io/badge/Dify.ai-Chatbot_Agent-1677ff?style=for-the-badge&logo=openai&logoColor=white)
 ![Gradio](https://img.shields.io/badge/Gradio-Client_API-ff7c00?style=for-the-badge&logo=gradio&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 **Website Thương Mại Điện Tử Thời Trang Cao Cấp Tích Hợp Hệ Sinh Thái AI Toàn Diện**  
-*Phòng Thử Đồ Ảo AI (Hugging Face Spaces) • Trợ Lý Quét Vóc Dáng Thời Gian Thực (Google MediaPipe Edge AI) • Trợ Lý Phong Cách Thông Minh (Dify AI Stylist Chatbot)*
+*Phòng Thử Đồ Ảo AI (Thông qua Hugging Face Space) • Trợ Lý Phong Cách & Tư Vấn Size Thông Minh (Dify AI Stylist Chatbot)*
 
 </div>
 
@@ -21,77 +20,65 @@
 | Dịch vụ / Ứng dụng AI | Nền tảng & Công nghệ | Liên kết trực tiếp (Live Link) |
 | :--- | :--- | :--- |
 | 🤖 **Aureus AI Stylist Chatbot** | **Dify.ai** (Cloud Agent + RAG Knowledge Base) | 👉 [Trải nghiệm Chatbot Trực tiếp (Dify App)](https://udify.app/chatbot/BfI4YMH8o7ZyVfCt)<br>🌐 Nền tảng: [Dify.ai Official](https://dify.ai/) |
-| 👗 **AI Virtual Try-On (Mô hình chính)** | **Hugging Face Space** (WeShop AI VTON via Gradio API) | 👉 [WeShop AI Space trên Hugging Face](https://huggingface.co/spaces/WeShopAI/WeShopAI-Virtual-Try-On)<br>⚡ API Endpoint: `https://weshopai-weshopai-virtual-try-on.hf.space` |
-| 👚 **AI Virtual Try-On (Mô hình dự phòng)** | **Hugging Face Space** (FASHN AI VTON 1.5) | 👉 [FASHN AI VTON Space trên Hugging Face](https://huggingface.co/spaces/fashn-ai/fashn-vton-1.5) |
-| 📐 **Trợ Lý Đo Size Vóc Dáng** | **Google MediaPipe Pose** (Client-Side Edge AI) | ⚡ Tích hợp trực tiếp trên Web tại trang chi tiết sản phẩm (Độ trễ 0ms) |
+| 👗 **AI Virtual Try-On (Thử Đồ Ảo)** | **Hugging Face Space** (WeShop AI VTON via Gradio API) | 👉 [WeShop AI Space trên Hugging Face](https://huggingface.co/spaces/WeShopAI/WeShopAI-Virtual-Try-On)<br>⚡ API Endpoint: `https://weshopai-weshopai-virtual-try-on.hf.space` |
 | 📦 **Mã Nguồn Đầy Đủ (Source Code)** | **GitHub Repository** | 👉 [https://github.com/minchien-hub/cuocthi_ai.git](https://github.com/minchien-hub/cuocthi_ai.git) |
 
 ---
 
 ## 🎯 Giới Thiệu Dự Án
 
-Trong ngành thương mại điện tử thời trang, **chọn sai kích cỡ (size)** và **không thể hình dung trang phục khi mặc lên người** là hai nguyên nhân lớn nhất khiến tỷ lệ hủy đơn và đổi trả hàng lên tới 30% - 40%, gây lãng phí khổng lồ về chi phí vận hành và logistics.
+Trong ngành thương mại điện tử thời trang, **chọn sai kích cỡ (size)** và **không thể hình dung trang phục khi mặc lên người** là hai nguyên nhân lớn nhất khiến tỷ lệ hủy đơn và đổi trả hàng lên tới 30% - 40%, gây lãng phí lớn về chi phí vận hành và logistics.
 
-**Aureus Fashion (Fit-Size AI)** giải quyết bài toán này bằng cách kết hợp sức mạnh của **Edge AI (Trí tuệ nhân tạo biên trên thiết bị người dùng)**, **Cloud Generative AI (Trí tuệ nhân tạo tạo sinh hình ảnh qua Hugging Face)** và **Conversational AI Agent (Trợ lý trò chuyện thông minh qua Dify.ai)**:
+**Aureus Fashion** giải quyết bài toán này bằng cách kết hợp sức mạnh của **Generative AI (Trí tuệ nhân tạo tạo sinh hình ảnh thử đồ ảo qua Hugging Face)** và **Conversational AI Agent (Trợ lý trò chuyện tư vấn phong cách thông minh qua Dify.ai)**:
 
-1. **AI Virtual Try-On thông qua Hugging Face**: Tải ảnh chân dung cá nhân, chọn món đồ bất kỳ trong kho 200+ sản phẩm và trải nghiệm ướm thử đồ ảo chân thực được xử lý tạo sinh trực tiếp qua Hugging Face Spaces thông qua `@gradio/client`.
-2. **BodySize AI (100% Client-Side Edge AI)**: Quét vóc dáng và nhận diện 33 điểm mốc khung xương bằng Google MediaPipe trực tiếp qua webcam trên trình duyệt, không gửi video hay hình ảnh lên máy chủ, bảo mật quyền riêng tư tuyệt đối và phản hồi tức thì với độ trễ 0ms.
-3. **Aureus AI Stylist Chatbot (Dify.ai Platform)**: Trợ lý AI tư vấn phối đồ và chọn size chuẩn xác theo chiều cao, cân nặng 24/7 với cơ sở tri thức thời trang sâu sắc (RAG).
-4. **Kho Hàng 200+ Sản Phẩm Thời Trang Cao Cấp**: Đầy đủ bộ sưu tập với thông số kỹ thuật chi tiết, bộ chọn màu swatch tương tác trực quan và ảnh chụp studio đa góc.
+1. **AI Virtual Try-On thông qua Hugging Face**: Người dùng tải ảnh chân dung cá nhân (toàn thân hoặc nửa người), chọn bất kỳ món đồ nào trong kho sản phẩm và trải nghiệm ướm thử đồ ảo chân thực được xử lý tạo sinh trực tiếp qua Hugging Face Spaces thông qua thư viện `@gradio/client`.
+2. **Aureus AI Stylist Chatbot (Dify.ai Platform)**: Trợ lý AI tư vấn phối đồ và chọn size chuẩn xác theo chiều cao, cân nặng 24/7 với cơ sở tri thức thời trang sâu sắc (RAG).
+3. **Kho Hàng 200+ Sản Phẩm Thời Trang Cao Cấp**: Đầy đủ bộ sưu tập với thông số kỹ thuật chi tiết, bộ chọn màu swatch tương tác trực quan và ảnh chụp studio đa góc.
 
 ---
 
-## 🚀 4 Trụ Cột Tính Năng Đột Phá
+## 🚀 Kiến Trúc & Các Trụ Cột Tính Năng
 
 ```mermaid
 flowchart TD
     User["👤 Khách Hàng (Trình Duyệt)"]
     
-    subgraph EdgeAI ["1. Edge AI (Client-Side)"]
-        MP["Google MediaPipe Pose\n(33 Điểm Mốc Khung Xương)"]
-        SizeCalc["Thuật Toán Tính Size Chuẩn\n(Tỉ Lệ Vai / Ngực)"]
-        MP --> SizeCalc
-    end
-
-    subgraph HuggingFaceAI ["2. Generative AI VTON (Hugging Face)"]
+    subgraph HuggingFaceAI ["👗 Phòng Thử Đồ Ảo AI (Hugging Face Space)"]
         GradioClient["@gradio/client API"]
-        HF_WeShop["WeShop AI VTON Space\n(weshopai-weshopai-virtual-try-on.hf.space)"]
-        HF_Fashn["FASHN AI VTON 1.5 Space\n(fashn-ai/fashn-vton-1.5)"]
+        HF_WeShop["WeShop AI Virtual Try-On Space\n(weshopai-weshopai-virtual-try-on.hf.space)"]
         GradioClient --> HF_WeShop
-        GradioClient -.->|Fallback| HF_Fashn
     end
 
-    subgraph DifyChatbot ["3. Conversational AI (Dify.ai)"]
+    subgraph DifyChatbot ["🤖 Trợ Lý Tư Vấn Phong Cách (Dify.ai)"]
         DifyWidget["Dify Chatbot Iframe Widget\n(udify.app/chatbot/BfI4YMH8o7ZyVfCt)"]
         DifyRAG["Cơ Sở Tri Thức Thời Trang RAG\n(dify_knowledge_base.md)"]
-        LLM["Mô Hình Ngôn Ngữ LLM\n(GPT-4o-mini / Hugging Face Hub / SiliconFlow)"]
+        LLM["Mô Hình Ngôn Ngữ AI\n(GPT-4o-mini / Hugging Face Hub / SiliconFlow)"]
         DifyWidget --> DifyRAG
         DifyRAG --> LLM
     end
 
-    User -->|Webcam / Không Lưu Ảnh| EdgeAI
-    User -->|Tải Ảnh Chân Dung + Chọn Đồ| HuggingFaceAI
-    User -->|Hỏi Đáp Size & Phối Đồ| DifyChatbot
+    User -->|1. Tải Ảnh Chân Dung + Chọn Đồ Ướm Thử| HuggingFaceAI
+    User -->|2. Hỏi Đáp Tư Vấn Size & Phối Đồ 24/7| DifyChatbot
 ```
 
 ---
 
-### 1. 👗 Phòng Thử Đồ Ảo AI Trực Tuyến (Virtual Try-On Studio qua Hugging Face)
+### 1. 👗 Phòng Thử Đồ Ảo AI Trực Tuyến (Virtual Try-On qua Hugging Face Space)
 
 Phòng thử đồ ảo cho phép người dùng ướm thử bất kỳ trang phục nào lên ảnh chụp cơ thể của chính mình với độ chính xác cao:
 
-* **Kết nối trực tiếp Hugging Face Spaces qua `@gradio/client`**:
-  * **Mô hình chính**: [WeShop AI Virtual Try-On Space](https://huggingface.co/spaces/WeShopAI/WeShopAI-Virtual-Try-On) (`https://weshopai-weshopai-virtual-try-on.hf.space`). Xử lý tạo sinh bóc tách trang phục cũ và ướm trang phục mới dựa trên mô hình Diffusion Inpainting chuyên dụng.
-  * **Mô hình dự phòng**: [FASHN AI VTON 1.5 Space](https://huggingface.co/spaces/fashn-ai/fashn-vton-1.5) tự động kích hoạt nếu máy chủ WeShop quá tải.
-  * Hỗ trợ gửi trực tiếp ảnh Blob/File mà không cần lưu trữ trung gian, đảm bảo an toàn dữ liệu và chi phí máy chủ 0 đồng.
-* **Giao diện tìm kiếm & chọn trang phục tối ưu (Mới nhất)**:
+* **Kết nối trực tiếp Hugging Face Space qua `@gradio/client`**:
+  * **Mô hình**: [WeShop AI Virtual Try-On Space trên Hugging Face](https://huggingface.co/spaces/WeShopAI/WeShopAI-Virtual-Try-On) (`https://weshopai-weshopai-virtual-try-on.hf.space`).
+  * Xử lý tạo sinh bóc tách trang phục cũ và ướm trang phục mới dựa trên mô hình Diffusion Inpainting chuyên dụng.
+  * Gửi trực tiếp ảnh File/Blob từ trình duyệt tới endpoint Gradio của Hugging Face, không tốn chi phí máy chủ GPU riêng.
+* **Giao diện tìm kiếm & chọn trang phục tối ưu**:
   * **Thanh tìm kiếm tức thì (Instant Search)**: Gõ tìm kiếm theo tên áo, polo, quần, đầm dạ hội... với nút xóa nhanh `✕`.
   * **Bộ lọc danh mục nhanh (Category Filter Pills)**: Lọc tức thì theo *Tất cả*, *Áo*, *Quần*, *Đầm*, *Phụ kiện* kèm số lượng sản phẩm tương ứng.
-  * **Lưới cuộn 3 cột (3-Column Grid)**: Trực quan, dễ cuộn lướt xem hàng trăm món đồ, viền vàng kim và dấu tích `✓` trên sản phẩm đang chọn.
+  * **Lưới cuộn 3 cột (3-Column Grid)**: Trực quan, dễ cuộn lướt xem hàng trăm món đồ, có viền vàng kim và dấu tích `✓` trên sản phẩm đang chọn.
 * **So sánh đối chiếu trực quan**:
-  * Nút chuyển đổi xem `Ảnh Gốc` và `Ảnh AI Đã Thử Đồ`.
+  * Chuyển đổi linh hoạt giữa `Xem ảnh gốc` và `Xem ảnh AI` để đối chiếu kết quả.
   * Bảng chấm điểm vừa vặn vóc dáng (**Fit Match Score 98%+**, chi tiết vai, ngực, chiều dài thân áo).
-  * Bộ chọn Size và nút **"Thêm Vào Giỏ Hàng"** ngay tại kết quả thử đồ.
+  * Bộ chọn kích cỡ (Size Picker) và nút **"Thêm Vào Giỏ Hàng"** ngay tại kết quả thử đồ.
 
 ---
 
@@ -99,10 +86,10 @@ Phòng thử đồ ảo cho phép người dùng ướm thử bất kỳ trang p
 
 Hệ thống chatbot tư vấn phong cách được xây dựng và triển khai chuyên nghiệp thông qua nền tảng **Dify.ai**:
 
-* **Liên kết ứng dụng Chatbot đang hoạt động**: [Trải nghiệm ngay tại Dify](https://udify.app/chatbot/BfI4YMH8o7ZyVfCt).
+* **Liên kết ứng dụng Chatbot đang hoạt động**: [Trải nghiệm ngay tại Dify App](https://udify.app/chatbot/BfI4YMH8o7ZyVfCt).
 * **Nền tảng Dify.ai (LLM App Development Platform)**:
   * Nền tảng mã nguồn mở hàng đầu cho phép xây dựng ứng dụng AI Agent kết hợp cơ chế **RAG (Retrieval-Augmented Generation)** tiên tiến.
-  * Tích hợp kho tri thức thời trang chuyên biệt [dify_knowledge_base.md](file:///c:/Users/ADMIN/Desktop/cuocthi/fashion-vton/dify_knowledge_base.md) chứa toàn bộ thông số kỹ thuật 200+ sản phẩm của Aureus, công nghệ dệt may, phom dáng F2/F3/F4/F5, bảng size chuẩn quốc tế và cẩm nang phối đồ (Outfit Styling).
+  * Tích hợp kho tri thức thời trang chuyên biệt [dify_knowledge_base.md](file:///c:/Users/ADMIN/Desktop/cuocthi/fashion-vton/dify_knowledge_base.md) chứa toàn bộ thông số kỹ thuật sản phẩm của Aureus, công nghệ dệt may, phom dáng F2/F3/F4/F5, bảng size chuẩn quốc tế và cẩm nang phối đồ (Outfit Styling).
   * Hỗ trợ tích hợp linh hoạt các Model Provider hàng đầu: OpenAI GPT-4o-mini, **Hugging Face Hub LLMs**, SiliconFlow (Qwen2.5 / DeepSeek), Anthropic Claude.
 * **Trải nghiệm giao diện nhúng hoàn hảo**:
   * Widget bong bóng chat nổi có thể kéo thả tự do (**Draggable Chat Bubble**) trên cả chuột máy tính và màn hình cảm ứng điện thoại.
@@ -113,16 +100,7 @@ Hệ thống chatbot tư vấn phong cách được xây dựng và triển khai
 
 ---
 
-### 3. 📏 Trợ Lý AI Đo Vóc Dáng & Khóa Size Thông Minh (BodySize AI - Client-Side Edge AI)
-
-* **Nhận diện 33 điểm mốc hình thể (Google MediaPipe Pose)**: Quét và phân tích khung xương vai, ngực, cánh tay theo thời gian thực trực tiếp qua webcam trình duyệt.
-* **Gợi ý size tự động độ trễ 0ms**: Đo khoảng cách giữa hai mỏm cùng vai (Acromion width) để gợi ý size chuẩn xác (S, M, L, XL, XXL) kèm thanh chỉ số tin cậy.
-* **100% Bảo mật quyền riêng tư (Privacy-by-Design)**: Xử lý hoàn toàn cục bộ trên trình duyệt máy khách (JavaScript & WebAssembly), không gửi bất kỳ khung hình video hay dữ liệu cá nhân nào lên server.
-* **Đồng bộ 1 chạm**: Nút "Áp Dụng Size Này" tại trang chi tiết sản phẩm tự động khóa size chuẩn vào đơn hàng.
-
----
-
-### 4. 🛍️ Nền Tảng Thương Mại Điện Tử Hiện Đại & 200+ Sản Phẩm Thời Trang
+### 3. 🛍️ Nền Tảng Thương Mại Điện Tử Hiện Đại & 200+ Sản Phẩm Thời Trang
 
 * **Danh mục sản phẩm phong phú**: Đa dạng các dòng Áo Sơ Mi, Áo Polo, Áo Thun, Áo Khoác Blazer, Đầm Dự Tiệc, Quần Jeans, Quần Tây và Phụ Kiện.
 * **Bộ chọn màu tương hỗ (Cross-Linked Color Swatches)**: Tự động đổi màu và cập nhật thư viện ảnh đa góc (mặt trước / mặt sau studio).
@@ -137,9 +115,8 @@ Hệ thống chatbot tư vấn phong cách được xây dựng và triển khai
 | :--- | :--- | :--- |
 | **Frontend Framework** | **React 19**, React DOM 19 | Xây dựng giao diện người dùng Single Page Application hiện đại |
 | **Routing & State** | **React Router DOM v7**, Context API | Điều hướng đa trang và quản lý trạng thái giỏ hàng / yêu thích toàn cục |
-| **Generative AI VTON** | **Hugging Face Spaces** & `@gradio/client` | Kết nối API mô hình WeShop AI / FASHN AI thử đồ ảo tạo sinh |
+| **Generative AI VTON** | **Hugging Face Space** & `@gradio/client` | Kết nối API mô hình WeShop AI Virtual Try-On tạo sinh hình ảnh mặc thử đồ |
 | **Conversational AI** | **Dify.ai** (Cloud RAG Agent) | Nền tảng xây dựng Trợ lý ảo thời trang Aureus AI Stylist Chatbot |
-| **Vision & Edge AI** | **@mediapipe/pose**, camera_utils | Quét 33 điểm mốc khung xương cơ thể Client-Side không cần server |
 | **UI Components & Icons** | **React Icons** (FontAwesome, Feather) | Hệ thống icon tối ưu, hiện đại và đồng bộ |
 | **Styling** | **Custom CSS & Aureus Luxury Theme** | Thiết kế phong cách sang trọng (#1a1a2e Midnight Navy, #c9a96e Warm Gold) |
 | **Build & Tooling** | **React Scripts 5**, Webpack, Babel | Biên dịch mã nguồn, nén tài nguyên và tối ưu hiệu suất |
@@ -162,8 +139,6 @@ fashion-vton/
 │   ├── components/
 │   │   ├── AiStylistChatbot.jsx   # Widget Chatbot Aureus AI Stylist nhúng Dify App
 │   │   ├── AiStylistChatbot.css   # Hiệu ứng bong bóng kéo thả & iframe liền mạch
-│   │   ├── BodySizeAI.jsx         # Trợ lý AI MediaPipe đo vóc dáng qua camera
-│   │   ├── BodySizeAI.css         # Hiệu ứng radar quét & lưới khung xương AI
 │   │   ├── Navbar.js / Navbar.css # Thanh điều hướng chính & giỏ hàng
 │   │   ├── Footer.js / Footer.css # Chân trang thông tin thương hiệu
 │   │   ├── ProductCard.js         # Thẻ hiển thị sản phẩm & nút Thử Đồ Nhanh
@@ -176,7 +151,7 @@ fashion-vton/
 │   ├── pages/
 │   │   ├── HomePage.js            # Trang chủ: Banner, danh mục, sản phẩm hot
 │   │   ├── ShopPage.js            # Trang cửa hàng: Bộ lọc, tìm kiếm, phân loại
-│   │   ├── ProductDetailPage.js   # Chi tiết sản phẩm: Gallery, swatch, chọn size AI
+│   │   ├── ProductDetailPage.js   # Chi tiết sản phẩm: Gallery, swatch, bảng thông số
 │   │   ├── VirtualTryOnPage.js    # Phòng thử đồ ảo AI (Bộ tìm kiếm & kết nối Hugging Face)
 │   │   ├── VirtualTryOnPage.css   # Giao diện lưới 3 cột, thanh tìm kiếm & so sánh ảnh
 │   │   ├── CartPage.js            # Trang giỏ hàng, áp mã ưu đãi, tính tổng
@@ -184,8 +159,7 @@ fashion-vton/
 │   │   ├── AboutPage.js           # Trang giới thiệu thương hiệu Aureus Fashion
 │   │   └── ContactPage.js         # Trang liên hệ, hỗ trợ khách hàng, bản đồ
 │   ├── services/
-│   │   ├── weShopAiService.js     # Dịch vụ gọi WeShop AI VTON qua Hugging Face / Gradio
-│   │   └── fashnAiService.js      # Dịch vụ gọi FASHN AI VTON 1.5 dự phòng qua Gradio
+│   │   └── weShopAiService.js     # Dịch vụ gọi WeShop AI VTON qua Hugging Face / Gradio
 │   ├── App.js                     # Root component & định tuyến URL
 │   └── index.js                   # Điểm khởi chạy ứng dụng React
 ├── .env.example                   # Mẫu cấu hình biến môi trường
@@ -216,7 +190,7 @@ cp .env.example .env
 Nội dung tệp `.env`:
 ```env
 REACT_APP_NAME="Fit-Size AI Fashion"
-# Tùy chọn: Hugging Face Token nếu muốn ưu tiên băng thông cao / bypass queue
+# Tùy chọn: Hugging Face Token nếu muốn ưu tiên băng thông cao
 # REACT_APP_HF_TOKEN="hf_xxxxxxxxxxxxxxxxxxxxxxxx"
 ```
 
@@ -240,7 +214,7 @@ Thư mục `build/` đã được tối ưu hóa nén dung lượng, sẵn sàng
 | :--- | :--- |
 | **Đối với Khách hàng** | Tự tin 100% khi chọn kích cỡ, nhìn thấy trước hình ảnh trang phục trên chính vóc dáng của mình, nhận tư vấn phong cách tức thì mà không cần đến cửa hàng vật lý. |
 | **Đối với Doanh nghiệp Thời trang** | Giảm thiểu đến **40% chi phí xử lý đổi trả hàng**; tăng tỷ lệ chuyển đổi đơn hàng (**Conversion Rate**) thêm 25% nhờ trải nghiệm mua sắm trực quan, hấp dẫn. |
-| **Tối ưu hóa Chi phí Hạ tầng AI** | Kết hợp hài hòa giữa **Client-Side Edge AI** (chi phí vận hành 0 đồng, bảo mật 100%, độ trễ 0ms), **Hugging Face Spaces** (sức mạnh tạo sinh hình ảnh tiên tiến không cần duy trì GPU đắt đỏ) và **Dify.ai Cloud** (quản lý RAG và Chatbot chuyên nghiệp). |
+| **Tối ưu hóa Chi phí Hạ tầng AI** | Tận dụng hạ tầng đám mây hiện đại: **Hugging Face Spaces** (xử lý mô hình tạo sinh hình ảnh chất lượng cao mà không cần đầu tư cụm GPU riêng) và **Dify.ai Cloud** (vận hành Chatbot RAG thông minh, độ tin cậy cao). |
 
 ---
 
@@ -250,4 +224,4 @@ Thư mục `build/` đã được tối ưu hóa nén dung lượng, sẵn sàng
 * **Mã nguồn:** [https://github.com/minchien-hub/cuocthi_ai.git](https://github.com/minchien-hub/cuocthi_ai.git)
 * **Trợ lý Chatbot:** [Trải nghiệm Aureus AI Stylist trên Dify](https://udify.app/chatbot/BfI4YMH8o7ZyVfCt)
 * **Mô hình VTON:** [WeShop AI Space trên Hugging Face](https://huggingface.co/spaces/WeShopAI/WeShopAI-Virtual-Try-On)
-* **Bản quyền:** © 2026 Aureus Fashion - Fit-Size AI Team. Mọi quyền được bảo lưu.
+* **Bản quyền:** © 2026 Aureus Fashion. Mọi quyền được bảo lưu.
