@@ -1,7 +1,7 @@
 import React, { useState, useContext, useRef, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { FiUpload, FiRefreshCw, FiShoppingBag, FiCheck, FiTrash2, FiEye } from 'react-icons/fi';
-import { FaMagic } from 'react-icons/fa';
+import { FiUpload, FiRefreshCw, FiShoppingBag, FiCheck, FiTrash2, FiEye, FiSearch, FiX } from 'react-icons/fi';
+import { FaMagic, FaTshirt } from 'react-icons/fa';
 import { CartContext } from '../context/CartContext';
 import { callWeShopAiTryOn } from '../services/weShopAiService';
 import products from '../data/products';
@@ -23,6 +23,11 @@ const VirtualTryOnPage = () => {
   const [processStep, setProcessStep] = useState('');
   const [tryOnCompleted, setTryOnCompleted] = useState(false);
   const [fitMatchScore, setFitMatchScore] = useState(98.4);
+
+  // Tìm kiếm và lọc danh mục trang phục
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('Tất cả');
+  const categories = ['Tất cả', 'Áo', 'Quần', 'Đầm', 'Phụ kiện'];
 
   // Nhận diện sản phẩm từ URL (khi bấm thử đồ từ trang chi tiết sản phẩm)
   useEffect(() => {
@@ -121,6 +126,17 @@ const VirtualTryOnPage = () => {
       addToCart(selectedProduct, selectedSize, selectedProduct.colors[0], 1);
     }
   };
+
+  // Danh sách trang phục đã lọc theo từ khóa và danh mục
+  const filteredProducts = products.filter((p) => {
+    const matchesCategory = selectedCategory === 'Tất cả' || p.category === selectedCategory;
+    const matchesSearch =
+      !searchTerm.trim() ||
+      p.name.toLowerCase().includes(searchTerm.toLowerCase().trim()) ||
+      (p.category && p.category.toLowerCase().includes(searchTerm.toLowerCase().trim())) ||
+      (p.badge && p.badge.toLowerCase().includes(searchTerm.toLowerCase().trim()));
+    return matchesCategory && matchesSearch;
+  });
 
   return (
     <div className="vton-page">
@@ -236,19 +252,15 @@ const VirtualTryOnPage = () => {
                 ) : (
                   <div className="vton-empty-stage">
                     <div className="vton-empty-stage__icon">
-                      <FiUpload />
+                      <FaTshirt />
                     </div>
                     <h3>Chưa Có Ảnh Chân Dung</h3>
                     <p>
                       Vui lòng tải lên ảnh chân dung toàn thân hoặc nửa người ở khung bên trái để bắt đầu ướm thử trang phục với AI.
                     </p>
-                    <button
-                      type="button"
-                      className="btn btn-primary btn--sm"
-                      onClick={() => fileInputRef.current && fileInputRef.current.click()}
-                    >
-                      <FiUpload style={{ marginRight: '6px' }} /> Tải Ảnh Lên Ngay
-                    </button>
+                    <div className="vton-empty-hint">
+                      <span>👈 Chọn ảnh chân dung ở khung bên trái</span>
+                    </div>
                   </div>
                 )}
 
@@ -284,37 +296,105 @@ const VirtualTryOnPage = () => {
 
           {/* Right Panel: Garment Selector & Action */}
           <div className="vton-panel vton-panel--right">
-            <span className="vton-section-label">Chọn trang phục muốn ướm thử:</span>
+            <div className="vton-panel-header">
+              <span className="vton-section-label">Chọn trang phục muốn ướm thử:</span>
+              <span className="vton-product-count">{filteredProducts.length} món</span>
+            </div>
 
-            <div className="vton-garment-catalog">
-              {products.map((p) => (
-                <div
-                  key={p.id}
-                  className={`vton-garment-thumb ${selectedProduct.id === p.id ? 'active' : ''}`}
-                  onClick={() => handleSelectProduct(p)}
+            {/* Thanh tìm kiếm trang phục */}
+            <div className="vton-search-box">
+              <FiSearch className="vton-search-icon" />
+              <input
+                type="text"
+                className="vton-search-input"
+                placeholder="Tìm áo, quần, đầm, polo..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              {searchTerm && (
+                <button
+                  type="button"
+                  className="vton-search-clear"
+                  onClick={() => setSearchTerm('')}
+                  aria-label="Xóa tìm kiếm"
+                  title="Xóa tìm kiếm"
                 >
-                  <img src={p.images[0]} alt={p.name} />
-                  <div className="vton-garment-thumb-info">
-                    <span className="vton-garment-thumb-name">{p.name}</span>
-                    <span className="vton-garment-thumb-price">
-                      {p.price.toLocaleString('vi-VN')}đ
-                    </span>
-                  </div>
-                </div>
+                  <FiX />
+                </button>
+              )}
+            </div>
+
+            {/* Các thẻ danh mục lọc nhanh */}
+            <div className="vton-cat-pills">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`vton-cat-pill ${selectedCategory === cat ? 'active' : ''}`}
+                  onClick={() => setSelectedCategory(cat)}
+                >
+                  {cat}
+                </button>
               ))}
+            </div>
+
+            {/* Lưới hiển thị danh sách trang phục dạng cuộn dễ chọn */}
+            <div className="vton-garment-grid">
+              {filteredProducts.length > 0 ? (
+                filteredProducts.map((p) => {
+                  const isSelected = selectedProduct && selectedProduct.id === p.id;
+                  return (
+                    <div
+                      key={p.id}
+                      className={`vton-garment-card ${isSelected ? 'active' : ''}`}
+                      onClick={() => handleSelectProduct(p)}
+                      title={p.name}
+                    >
+                      <div className="vton-garment-card-img">
+                        <img src={p.images[0]} alt={p.name} loading="lazy" />
+                        {isSelected && (
+                          <span className="vton-garment-card-check">
+                            <FiCheck />
+                          </span>
+                        )}
+                      </div>
+                      <div className="vton-garment-card-info">
+                        <span className="vton-garment-card-name">{p.name}</span>
+                        <span className="vton-garment-card-price">
+                          {p.price.toLocaleString('vi-VN')}đ
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })
+              ) : (
+                <div className="vton-no-products">
+                  <p>Không tìm thấy trang phục phù hợp với "{searchTerm}"</p>
+                  <button
+                    type="button"
+                    className="vton-reset-search-btn"
+                    onClick={() => {
+                      setSearchTerm('');
+                      setSelectedCategory('Tất cả');
+                    }}
+                  >
+                    Xem tất cả trang phục
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Selected Product Summary Box */}
             <div className="vton-selected-summary">
               <div className="vton-selected-header">
                 <img src={selectedProduct.images[0]} alt={selectedProduct.name} />
-                <div>
-                  <h4>{selectedProduct.name}</h4>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <h4 title={selectedProduct.name}>{selectedProduct.name}</h4>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '4px 0' }}>
                     <span className="vton-price-highlight">
                       {selectedProduct.price.toLocaleString('vi-VN')}đ
                     </span>
-                    {selectedProduct.originalPrice && (
+                    {selectedProduct.originalPrice && selectedProduct.originalPrice > selectedProduct.price && (
                       <span style={{ fontSize: '0.82rem', textDecoration: 'line-through', color: '#999' }}>
                         {selectedProduct.originalPrice.toLocaleString('vi-VN')}đ
                       </span>
@@ -327,6 +407,25 @@ const VirtualTryOnPage = () => {
                   )}
                 </div>
               </div>
+
+              {/* Bộ chọn Size */}
+              {selectedProduct.sizes && selectedProduct.sizes.length > 0 && (
+                <div className="vton-size-picker">
+                  <span className="vton-sublabel">Chọn kích cỡ:</span>
+                  <div className="vton-size-buttons">
+                    {selectedProduct.sizes.map((s) => (
+                      <button
+                        key={s}
+                        type="button"
+                        className={`vton-size-btn ${selectedSize === s ? 'active' : ''}`}
+                        onClick={() => setSelectedSize(s)}
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* AI Fit Result Card */}
               {tryOnCompleted && (
