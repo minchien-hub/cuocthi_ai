@@ -232,15 +232,12 @@
 
 /* Team */
 .about-team__grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 28px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
 }
 
 .about-team-card {
-  width: calc((100% - 56px) / 3);
-  max-width: 350px;
   background: white;
   border-radius: 8px;
   overflow: hidden;
@@ -271,21 +268,16 @@
 }
 
 .about-team-card__meta {
-  padding: 22px 18px;
+  padding: 14px 10px;
   text-align: center;
 }
 
 .about-team-card__name {
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 0.96rem;
+  line-height: 1.35;
   color: var(--primary);
-  margin-bottom: 6px;
-}
-
-.about-team-card__role {
-  font-size: 0.85rem;
-  color: var(--accent-dark);
-  font-weight: 500;
+  margin-bottom: 0;
 }
 
 @media (max-width: 1024px) {
@@ -296,8 +288,12 @@
   .about-hero__title {
     font-size: 2.4rem;
   }
-  .about-team-card {
-    width: calc((100% - 28px) / 2);
+}
+
+@media (max-width: 900px) {
+  .about-team__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
   }
 }
 
@@ -305,16 +301,19 @@
   .about-values__grid {
     grid-template-columns: 1fr;
   }
-  .about-team-card {
-    width: 100%;
-    max-width: 360px;
-  }
   .about-stats__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 30px;
   }
   .about-hero__title {
     font-size: 2rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .about-team__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
   }
 }
 

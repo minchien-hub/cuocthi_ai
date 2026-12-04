@@ -32,27 +32,22 @@ const AboutPage = () => {
   const team = [
     {
       name: 'Kiều Thị Mỹ Duyên',
-      role: 'Giám đốc Sáng tạo & Thiết kế',
       image: '/images/about/team-1.jpg'
     },
     {
       name: 'Lê Đình Nguyên',
-      role: 'Trưởng nhóm Thiết kế Thời trang',
       image: '/images/about/team-2.jpg'
     },
     {
       name: 'Lê Đỗ Minh Chiến',
-      role: 'Kiến trúc sư Hệ thống & AI Stylist',
       image: '/images/about/team-3.jpg'
     },
     {
       name: 'Đỗ Huỳnh Vinh Quang',
-      role: 'Chuyên gia Chất liệu & Phom dáng',
       image: '/images/about/team-4.jpg'
     },
     {
       name: 'Nguyễn Thị Thu Trang',
-      role: 'Nhà thiết kế Thời trang & Hình ảnh',
       image: '/images/about/team-5.jpg'
     }
   ];
@@ -176,7 +171,6 @@ const AboutPage = () => {
                 </div>
                 <div className="about-team-card__meta">
                   <h4 className="about-team-card__name">{member.name}</h4>
-                  <span className="about-team-card__role">{member.role}</span>
                 </div>
               </div>
             ))}
